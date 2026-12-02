@@ -65,7 +65,7 @@ jobs:
         run: tflint --chdir=labs --recursive --config="${GITHUB_WORKSPACE}/.tflint.hcl"
 
       - name: Run Trivy IaC Misconfiguration Scan (Zero HIGH/CRITICAL)
-        uses: aquasecurity/trivy-action@0.30.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: config
           scan-ref: labs/
