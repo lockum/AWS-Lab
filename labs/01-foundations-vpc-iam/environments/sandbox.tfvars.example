@@ -1,0 +1,11 @@
+# Sandbox environment values (LocalStack, 100% free)
+use_localstack           = true
+aws_region               = "eu-central-1"
+project_name             = "aws-lab"
+environment              = "sandbox"
+vpc_cidr                 = "10.20.0.0/16"
+availability_zones       = ["eu-central-1a", "eu-central-1b", "eu-central-1c"]
+private_app_subnet_cidrs = ["10.20.11.0/24", "10.20.12.0/24", "10.20.13.0/24"]
+private_data_subnet_cidrs = ["10.20.21.0/24", "10.20.22.0/24", "10.20.23.0/24"]
+flow_log_retention_days  = 30
+kms_deletion_window_days = 7

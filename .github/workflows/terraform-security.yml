@@ -1,0 +1,115 @@
+name: Terraform Security & Validation Gates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "labs/**"
+      - ".tflint.hcl"
+      - ".github/workflows/terraform-security.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "labs/**"
+      - ".tflint.hcl"
+      - ".github/workflows/terraform-security.yml"
+  workflow_dispatch:
+    inputs:
+      lab_dir:
+        description: "Lab folder to plan against real AWS via OIDC (optional)"
+        required: false
+        default: "labs/01-foundations-vpc-iam"
+      run_aws_oidc_plan:
+        description: "Run keyless OIDC terraform plan against real AWS (requires vars.AWS_OIDC_ROLE_ARN)"
+        type: boolean
+        required: false
+        default: false
+
+# Default least-privilege token permissions (no write access unless explicitly scoped per job)
+permissions:
+  contents: read
+
+jobs:
+  static-security-gates:
+    name: Format, Validate, TFLint & Trivy IaC Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.11.4"
+          terraform_wrapper: false
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive labs/
+
+      - name: Terraform Init (No Backend) & Validate All Labs
+        run: |
+          for dir in labs/*/; do
+            if [ -f "${dir}versions.tf" ]; then
+              echo "==> Validating ${dir}"
+              terraform -chdir="${dir}" init -backend=false -input=false
+              terraform -chdir="${dir}" validate
+            fi
+          done
+
+      - name: Setup TFLint
+        uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: latest
+
+      - name: Run TFLint
+        run: tflint --chdir=labs --recursive --config="${GITHUB_WORKSPACE}/.tflint.hcl"
+
+      - name: Run Trivy IaC Misconfiguration Scan (Zero HIGH/CRITICAL)
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          scan-type: config
+          scan-ref: labs/
+          format: table
+          exit-code: "1"
+          severity: HIGH,CRITICAL
+
+  # ---------------------------------------------------------------------------
+  # Keyless AWS OIDC Plan Job (Zero Static Keys / Zero Passwords)
+  # Only runs on manual workflow_dispatch when explicitly enabled.
+  # Configure Repository Variable (not secret): vars.AWS_OIDC_ROLE_ARN
+  # ---------------------------------------------------------------------------
+  aws-oidc-plan:
+    name: Keyless AWS OIDC Plan (Optional)
+    needs: static-security-gates
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.run_aws_oidc_plan == true &&
+      vars.AWS_OIDC_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Required ONLY here to mint a short-lived GitHub OIDC JWT
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials via OIDC (No Static Keys)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_OIDC_ROLE_ARN }}
+          role-session-name: github-actions-aws-lab
+          aws-region: ${{ vars.AWS_REGION || 'eu-central-1' }}
+
+      - name: Verify Caller Identity (STS)
+        run: aws sts get-caller-identity
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.11.4"
+
+      - name: Terraform Init & Plan (Real AWS, Read-Only)
+        working-directory: ${{ inputs.lab_dir }}
+        run: |
+          terraform init -input=false
+          terraform plan -input=false -var="use_localstack=false"

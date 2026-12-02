@@ -1,0 +1,11 @@
+# Production environment template (Real AWS — authenticates via OIDC/SSO, never static keys)
+use_localstack            = false
+aws_region                = "eu-central-1"
+project_name              = "aws-lab"
+environment               = "prod"
+vpc_cidr                  = "10.50.0.0/16"
+availability_zones        = ["eu-central-1a", "eu-central-1b", "eu-central-1c"]
+private_app_subnet_cidrs  = ["10.50.11.0/24", "10.50.12.0/24", "10.50.13.0/24"]
+private_data_subnet_cidrs = ["10.50.21.0/24", "10.50.22.0/24", "10.50.23.0/24"]
+flow_log_retention_days   = 365
+kms_deletion_window_days  = 30

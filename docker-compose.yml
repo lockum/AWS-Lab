@@ -1,0 +1,20 @@
+services:
+  localstack:
+    image: localstack/localstack:4.2
+    container_name: aws-lab-localstack
+    ports:
+      - "127.0.0.1:4566:4566"            # LocalStack Gateway (bound to localhost only)
+      - "127.0.0.1:4510-4559:4510-4559"  # External services port range
+    environment:
+      - DEBUG=0
+      - PERSISTENCE=0
+      - SERVICES=ec2,iam,sts,s3,kms,secretsmanager,lambda,events,logs,dynamodb,sqs,sns,ecr,cloudtrail
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    volumes:
+      - "${LOCALSTACK_VOLUME_DIR:-./.localstack}:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10

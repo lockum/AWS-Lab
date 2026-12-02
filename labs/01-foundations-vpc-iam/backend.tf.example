@@ -1,0 +1,16 @@
+# -----------------------------------------------------------------------------
+# Production Remote State Pattern (Example Only — Do Not Enable for LocalStack)
+# In real AWS production, NEVER store terraform.tfstate on your laptop.
+# Copy to backend.tf when deploying to a real AWS account:
+#   - Encrypted S3 bucket with versioning + Block Public Access
+#   - Native S3 lockfile (Terraform >= 1.10) prevents concurrent apply corruption
+# -----------------------------------------------------------------------------
+# terraform {
+#   backend "s3" {
+#     bucket       = "my-org-terraform-state-prod"
+#     key          = "foundations/01-vpc-iam/terraform.tfstate"
+#     region       = "eu-central-1"
+#     encrypt      = true
+#     use_lockfile = true
+#   }
+# }
