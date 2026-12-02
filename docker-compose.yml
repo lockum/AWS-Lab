@@ -8,7 +8,7 @@ services:
     environment:
       - DEBUG=0
       - PERSISTENCE=0
-      - SERVICES=ec2,iam,sts,s3,kms,secretsmanager,lambda,events,logs,dynamodb,sqs,sns,ecr,cloudtrail
+      - SERVICES=ec2,iam,sts,s3,kms,secretsmanager,ssm,lambda,events,logs,dynamodb,sqs,sns,ecr,cloudtrail
       - DOCKER_HOST=unix:///var/run/docker.sock
     volumes:
       - "${LOCALSTACK_VOLUME_DIR:-./.localstack}:/var/lib/localstack"

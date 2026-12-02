@@ -44,7 +44,7 @@ make down      # Stops LocalStack container
 | # | Lab | Focus | On-Prem / GCP / Azure Equivalent | Status |
 |---|---|---|---|---|
 | 01 | [`01-foundations-vpc-iam`](./labs/01-foundations-vpc-iam/) | Zero-Trust VPC, Private Subnets, VPC Endpoints, IAM Roles & Permission Boundaries | Calico/Cilium NetworkPolicy, GCP VPC + Private Google Access, GCP IAM | Ready |
-| 02 | `02-kms-s3-secrets` | KMS CMKs with auto-rotation, hardened S3, Secrets Manager | HashiCorp Vault, GCP Cloud KMS + GCS + Secret Manager | Planned |
+| 02 | [`02-kms-s3-secrets`](./labs/02-kms-s3-secrets/) | KMS CMKs with auto-rotation, hardened S3, Secrets Manager & SSM | HashiCorp Vault, GCP Cloud KMS + GCS + Secret Manager | Ready |
 | 03 | `03-keyless-cicd-oidc` | GitHub Actions OIDC Federation + STS `AssumeRole` (zero static keys) | GCP Workload Identity Federation, Azure Federated Credentials | Planned |
 | 04 | `04-policy-as-code-remediation` | EventBridge + Lambda auto-remediation & AWS Config rules | Kyverno / OPA Gatekeeper, Azure Policy | Planned |
 | 05 | `05-containers-ecr-eks-patterns` | Hardened ECR + EKS Pod Identity / IRSA patterns | Harbor + on-prem K8s, GCP Artifact Registry + GKE Workload Identity | Planned |

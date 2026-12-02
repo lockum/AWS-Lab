@@ -26,5 +26,6 @@ This guide explains the AWS encryption, storage, and secrets services used in **
 
 ### 3. AWS Secrets Manager vs. SSM Parameter Store
 - **AWS Secrets Manager:** Full secrets vault with built-in **automatic rotation** (via Lambda) for RDS, Redshift, and custom secrets. (~$0.40/secret/month in real AWS; free in LocalStack.)
-- **AWS Systems Manager (SSM) Parameter Store:** Hierarchical key-value store (`/app/prod/db_url`) supporting KMS-encrypted `SecureString` parameters. **Standard tier is 100% FREE** in real AWS (no built-in auto-rotation).
+- **AWS Systems Manager (SSM) Parameter Store:** Hierarchical key-value store (`/platform/prod/db_url`) supporting KMS-encrypted `SecureString` parameters. **Standard tier is 100% FREE** in real AWS (no built-in auto-rotation).
+  - *Real AWS Gotcha:* SSM **forbids** parameter names starting with `/aws` or `/ssm` (case-insensitive) because AWS reserves those prefixes for AWS-managed public parameters. Always namespace under `/platform/...` or `/app/...`.
 - **On-Prem / GCP / Azure Equivalent:** HashiCorp Vault / GCP Secret Manager / Azure Key Vault.
