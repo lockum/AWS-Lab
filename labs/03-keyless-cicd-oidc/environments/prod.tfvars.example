@@ -1,0 +1,10 @@
+# Production environment template (Real AWS — OIDC/SSO auth, no static keys)
+use_localstack           = false
+aws_region               = "eu-central-1"
+project_name             = "aws-lab"
+environment              = "prod"
+github_org               = "lockum"
+github_repo              = "AWS-Lab"
+protected_branch         = "main"
+github_environment_name  = "production"
+kms_deletion_window_days = 30

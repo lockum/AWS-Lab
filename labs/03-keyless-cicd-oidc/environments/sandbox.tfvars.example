@@ -1,0 +1,10 @@
+# Sandbox environment (LocalStack — 100% free)
+use_localstack           = true
+aws_region               = "eu-central-1"
+project_name             = "aws-lab"
+environment              = "sandbox"
+github_org               = "lockum"
+github_repo              = "AWS-Lab"
+protected_branch         = "main"
+github_environment_name  = "production"
+kms_deletion_window_days = 7
