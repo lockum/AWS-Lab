@@ -35,7 +35,7 @@ aws --endpoint-url=http://localhost:4566 ec2 describe-vpcs
 - **Lambda, EventBridge, SQS, SNS, DynamoDB, CloudWatch Logs**
 
 ### What Requires Real AWS (or Local `kind`/`k3d` Alternative)
-- **EKS Control Plane** (LocalStack Pro only) → We pair Terraform EKS IaC (validated with `trivy` + `tflint`) with local `kind`/`k3d` for K8s workflows.
+- **ECR & EKS Control Plane** (LocalStack 4.x Pro only) → We gate `aws_ecr_repository` and `aws_eks_cluster` behind `use_localstack = false` while still scanning them with Trivy (`--tf-vars environments/prod.tfvars.example`), and deploy all EKS Pod Identity, IRSA OIDC, KMS, and Pod Secret resources live in LocalStack Community!
 - **AWS Config & GuardDuty** (LocalStack Pro only) → We use EventBridge + Lambda auto-remediation locally and document AWS Config rules for real AWS.
 
 ---

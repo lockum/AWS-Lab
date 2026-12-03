@@ -1,0 +1,12 @@
+# -----------------------------------------------------------------------------
+# Production Remote State Pattern (Example Only — Do Not Enable for LocalStack)
+# -----------------------------------------------------------------------------
+# terraform {
+#   backend "s3" {
+#     bucket       = "my-org-terraform-state-prod"
+#     key          = "foundations/04-policy-as-code-remediation/terraform.tfstate"
+#     region       = "eu-central-1"
+#     encrypt      = true
+#     use_lockfile = true
+#   }
+# }

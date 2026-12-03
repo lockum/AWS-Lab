@@ -1,6 +1,6 @@
 # Project 05 Notebook: Containers, ECR & EKS Security Patterns
 
-> **Lab Code:** `labs/05-containers-ecr-eks-patterns` *(Planned)*
+> **Lab Code:** [`labs/05-containers-ecr-eks-patterns`](../../labs/05-containers-ecr-eks-patterns/)
 
 This guide translates your on-premises Kubernetes & GKE/AKS knowledge into AWS container services.
 

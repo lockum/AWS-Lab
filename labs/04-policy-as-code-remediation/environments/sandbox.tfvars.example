@@ -1,0 +1,7 @@
+# Sandbox environment (LocalStack — 100% free)
+use_localstack           = true
+aws_region               = "eu-central-1"
+project_name             = "aws-lab"
+environment              = "sandbox"
+log_retention_days       = 30
+kms_deletion_window_days = 7

@@ -4,9 +4,23 @@ Your structured AWS study guide and "what is what" reference, organized into **C
 
 ---
 
-## Core Foundations
+## Core Foundations & Platform Schema
+- **[Master Platform Schema & 6-Lab Roadmap](./foundations/platform-roadmap.md)** — End-to-end visual architecture diagram showing how all 6 labs connect into one enterprise AWS Landing Zone.
 - **[AWS Rosetta Stone](./foundations/aws-rosetta-stone.md)** — Translates On-Prem Kubernetes, GCP, and Azure DevOps concepts directly into AWS equivalents.
 - **[Zero-Cost & Free-Tier Guardrails](./foundations/free-tier-guardrails.md)** — LocalStack vs. Real AWS rules, cost traps to avoid, and safe billing alerts.
+
+---
+
+## Visual Progression Roadmap
+
+```mermaid
+flowchart LR
+  L1["01: 3-AZ VPC & IAM<br/>(Ready)"] --> L2["02: KMS, S3 & Secrets<br/>(Ready)"]
+  L2 --> L3["03: Keyless OIDC CI/CD<br/>(Ready)"]
+  L3 --> L4["04: Auto-Remediation<br/>(Ready)"]
+  L4 --> L5["05: ECR & EKS<br/>(Ready)"]
+  L5 --> L6["06: CloudTrail & SIEM<br/>(Planned)"]
+```
 
 ---
 
@@ -16,7 +30,7 @@ Your structured AWS study guide and "what is what" reference, organized into **C
 |---|---|---|---|
 | **Project 01** | [VPC, Private Networking & IAM Foundations](./projects/01-foundations-vpc-iam.md) | [`labs/01-foundations-vpc-iam`](../labs/01-foundations-vpc-iam/) | VPC, Subnets, AZs, Route Tables, VPC Endpoints, Security Groups, NACLs, Flow Logs, IAM Roles, STS, Permission Boundaries |
 | **Project 02** | [Encryption, Hardened Storage & Secrets](./projects/02-kms-s3-secrets.md) | [`labs/02-kms-s3-secrets`](../labs/02-kms-s3-secrets/) | KMS (CMK & Envelope Encryption), S3 (Public Access Block, Bucket Policies, Versioning), Secrets Manager vs. SSM Parameter Store |
-| **Project 03** | [Keyless CI/CD with GitHub Actions OIDC](./projects/03-keyless-cicd-oidc.md) | [`labs/03-keyless-cicd-oidc`](../labs/03-keyless-cicd-oidc/) | IAM OIDC Identity Provider, STS `AssumeRoleWithWebIdentity`, Trust Policies, Session Policies |
-| **Project 04** | [Policy-as-Code & Auto-Remediation](./projects/04-policy-as-code-remediation.md) | `labs/04-policy-as-code-remediation` *(Planned)* | EventBridge, AWS Lambda, AWS Config, IAM Execution Roles |
-| **Project 05** | [Containers, ECR & EKS Security Patterns](./projects/05-containers-ecr-eks-patterns.md) | `labs/05-containers-ecr-eks-patterns` *(Planned)* | Amazon ECR, Amazon EKS, EKS Pod Identity vs. IRSA, Managed Node Groups vs. Fargate |
+| **Project 03** | [Keyless CI/CD with GitHub Actions OIDC](./projects/03-keyless-cicd-oidc.md) | [`labs/03-keyless-cicd-oidc`](../labs/03-keyless-cicd-oidc/) | IAM OIDC Identity Provider, STS `AssumeRoleWithWebIdentity`, Plan/Apply Role Separation, S3 Remote State |
+| **Project 04** | [Policy-as-Code & Auto-Remediation](./projects/04-policy-as-code-remediation.md) | [`labs/04-policy-as-code-remediation`](../labs/04-policy-as-code-remediation/) | EventBridge, AWS Lambda (Python 3.12 + X-Ray), SNS Alerts, SQS Dead-Letter Queue, AWS Config |
+| **Project 05** | [Containers, ECR & EKS Security Patterns](./projects/05-containers-ecr-eks-patterns.md) | [`labs/05-containers-ecr-eks-patterns`](../labs/05-containers-ecr-eks-patterns/) | Amazon ECR, Amazon EKS, EKS Pod Identity vs. IRSA, Hardened K8s PSS Manifests |
 | **Project 06** | [Audit Logging & Threat Detection](./projects/06-observability-cloudtrail.md) | `labs/06-observability-cloudtrail` *(Planned)* | CloudTrail, CloudWatch Logs, Amazon GuardDuty, AWS Security Hub |

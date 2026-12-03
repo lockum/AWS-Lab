@@ -1,8 +1,53 @@
 # AWS DevSecOps & Platform Engineering Lab (`AWS-Lab`)
 
-A personal, **zero-cost** AWS playground, reference notebook, and Terraform IaC monorepo designed for engineers transitioning from **on-premises Kubernetes, GCP, and Azure DevOps** to production-grade **AWS**.
+A personal, **zero-cost** AWS playground, reference notebook, and production-grade Terraform IaC monorepo designed for engineers transitioning from **on-premises Kubernetes, GCP, and Azure DevOps** to **Enterprise AWS**.
 
-Every lab runs **100% free locally** against **LocalStack** (via Docker) and includes a clean `use_localstack` toggle so the exact same Terraform modules can optionally deploy to an **AWS Free Tier** account without hidden cost traps.
+Every lab runs **100% free locally** against **LocalStack** (via Docker), passes automated **Trivy + TFLint** CI security gates on GitHub Actions, and includes a clean `use_localstack` toggle for real AWS Free Tier compatibility.
+
+---
+
+## Enterprise Platform Schema & Roadmap
+
+> Full architectural breakdown: **[Master Platform Schema & 6-Lab Roadmap](./docs/foundations/platform-roadmap.md)**
+
+```mermaid
+flowchart TB
+  subgraph CICD["Lab 03: Keyless GitHub Actions OIDC & Remote State"]
+    GHA["GitHub Actions<br/>(fmt + validate + TFLint + Trivy)"] --> OIDC["IAM OIDC Provider +<br/>Plan / Apply Role Split"] --> TFState["KMS-Encrypted S3 State<br/>(Native .tflock)"]
+  end
+
+  subgraph Foundation["Lab 01: 3-AZ High-Availability Network & Identity Ceiling"]
+    VPC["3-AZ Zero-Trust VPC<br/>(App Tier + Isolated Data Tier)"] --> VPCE["FREE Gateway Endpoints<br/>(S3 & DynamoDB)"]
+    VPC --> SG["SG Chaining + Data NACL +<br/>IAM Permission Boundaries"]
+  end
+
+  subgraph DataSec["Lab 02: Encryption, Hardened S3 & Secrets Vault"]
+    KMS["Separated KMS CMKs<br/>(Storage + Secrets, Auto-Rotation)"] --> S3["5-Point Hardened S3<br/>(SSE-KMS + Bucket Key + TLS)"]
+    KMS --> Sec["Secrets Manager &<br/>SSM Parameter Store"]
+  end
+
+  subgraph Gov["Lab 04: Real-Time Policy-as-Code Auto-Remediation"]
+    EB["EventBridge Drift Rule"] --> Lambda["Python 3.12 Lambda<br/>(X-Ray + SQS DLQ)"] --> Alert["Auto-Fix S3 +<br/>Encrypted SNS Alert"]
+  end
+
+  subgraph Next["Labs 05 & 06: Cloud-Native Workloads & SIEM (Upcoming)"]
+    K8s["Lab 05: Hardened ECR +<br/>EKS Pod Identity"] --> Audit["Lab 06: Multi-Region CloudTrail +<br/>GuardDuty / Security Hub"]
+  end
+
+  CICD ==>|"Provisions"| Foundation
+  CICD ==>|"Provisions"| DataSec
+  Gov -.->|"Self-Heals Drift"| DataSec
+  Foundation -.->|"Hosts"| Next
+```
+
+| # | Lab | Focus | On-Prem / GCP / Azure Equivalent | Status |
+|---|---|---|---|---|
+| 01 | [`01-foundations-vpc-iam`](./labs/01-foundations-vpc-iam/) | 3-AZ HA Zero-Trust VPC, App/Data Tiers, S3/DynamoDB Endpoints, SG Chaining, NACLs & Permission Boundaries | VLANs + Calico/Cilium NetworkPolicy, GCP VPC + Private Google Access | **Ready** |
+| 02 | [`02-kms-s3-secrets`](./labs/02-kms-s3-secrets/) | Separated KMS CMKs (auto-rotation), 5-point hardened S3, Secrets Manager & SSM Parameter Store | HashiCorp Vault, GCP Cloud KMS + GCS + Secret Manager | **Ready** |
+| 03 | [`03-keyless-cicd-oidc`](./labs/03-keyless-cicd-oidc/) | GitHub Actions OIDC Federation, Plan/Apply Role Separation & Encrypted S3 Remote State | GCP Workload Identity Federation, Azure Federated Credentials | **Ready** |
+| 04 | [`04-policy-as-code-remediation`](./labs/04-policy-as-code-remediation/) | EventBridge + Python 3.12 Lambda auto-remediation, encrypted SNS alerts & SQS DLQ | Kyverno Mutate/Enforce Policies, Azure Policy | **Ready** |
+| 05 | [`05-containers-ecr-eks-patterns`](./labs/05-containers-ecr-eks-patterns/) | Hardened ECR (immutable + KMS), EKS Pod Identity vs. IRSA & CIS EKS Blueprint | Harbor + on-prem K8s, GCP Artifact Registry + GKE Workload Identity | **Ready** |
+| 06 | `06-observability-cloudtrail` | KMS-encrypted CloudTrail, CloudWatch Logs, GuardDuty/Security Hub patterns | K8s Audit + Falco + Loki, GCP Cloud Audit Logs | Planned |
 
 ---
 
@@ -21,48 +66,30 @@ make up        # Starts LocalStack at http://localhost:4566
 make health    # Verifies active emulated AWS services
 ```
 
-### 3. Run Your First Lab
+### 3. Run Any Lab
 ```bash
-cd labs/01-foundations-vpc-iam
+cd labs/04-policy-as-code-remediation
 make init
+make validate
 make scan      # Trivy IaC + TFLint security gates (must pass with 0 HIGH/CRITICAL)
-make plan
 make apply
-```
-
-### 4. Clean Up
-```bash
-make destroy   # Inside the lab folder
-cd ../..
-make down      # Stops LocalStack container
+make verify
+make test-drift # (Lab 04) Live attack & auto-remediation simulation!
 ```
 
 ---
 
-## Learning Roadmap & Labs
+## Reference Notebook Docs (`docs/`)
 
-| # | Lab | Focus | On-Prem / GCP / Azure Equivalent | Status |
-|---|---|---|---|---|
-| 01 | [`01-foundations-vpc-iam`](./labs/01-foundations-vpc-iam/) | Zero-Trust VPC, Private Subnets, VPC Endpoints, IAM Roles & Permission Boundaries | Calico/Cilium NetworkPolicy, GCP VPC + Private Google Access, GCP IAM | Ready |
-| 02 | [`02-kms-s3-secrets`](./labs/02-kms-s3-secrets/) | KMS CMKs with auto-rotation, hardened S3, Secrets Manager & SSM | HashiCorp Vault, GCP Cloud KMS + GCS + Secret Manager | Ready |
-| 03 | [`03-keyless-cicd-oidc`](./labs/03-keyless-cicd-oidc/) | GitHub Actions OIDC Federation, Plan/Apply Role Separation & Encrypted TF State | GCP Workload Identity Federation, Azure Federated Credentials | Ready |
-| 04 | `04-policy-as-code-remediation` | EventBridge + Lambda auto-remediation & AWS Config rules | Kyverno / OPA Gatekeeper, Azure Policy | Planned |
-| 05 | `05-containers-ecr-eks-patterns` | Hardened ECR + EKS Pod Identity / IRSA patterns | Harbor + on-prem K8s, GCP Artifact Registry + GKE Workload Identity | Planned |
-| 06 | `06-observability-cloudtrail` | KMS-encrypted CloudTrail, CloudWatch Logs, Security Hub patterns | Falco / Audit logs, GCP Cloud Audit Logs | Planned |
-
----
-
-## Reference Notebook Docs
-
-- **[Notebook Index (`docs/`)](./docs/README.md):** All guides organized by **Foundations** and **Project ("What Is What" Services & Terms)**.
+- **[Notebook Index](./docs/README.md):** All guides organized by **Foundations** and **Project ("What Is What" Services & Terms)**.
+- **[Master Platform Schema & Roadmap](./docs/foundations/platform-roadmap.md):** Visual architecture of how all 6 layers connect.
 - **[AWS Rosetta Stone](./docs/foundations/aws-rosetta-stone.md):** Side-by-side translation table from **On-Prem Kubernetes / GCP / Azure DevOps** to **AWS**.
-- **[Free-Tier & LocalStack Guardrails](./docs/foundations/free-tier-guardrails.md):** What is free forever, what silently bills you (NAT Gateways, WAF, etc.), and how to switch between LocalStack and real AWS safely.
-- **[Project 01 Study Guide](./docs/projects/01-foundations-vpc-iam.md):** Plain-English breakdown of VPC, Subnets, VPC Endpoints, Security Groups vs. NACLs, IAM Roles, STS, and Permission Boundaries.
+- **[Free-Tier & LocalStack Guardrails](./docs/foundations/free-tier-guardrails.md):** Cost traps to avoid (NAT Gateways, WAF, etc.) and LocalStack tips.
 
 ---
 
 ## Architectural Guardrails (Enforced in Every Lab)
 1. **Zero Static Credentials:** Never commit or generate `aws_access_key_id` / `aws_secret_access_key`. Use GitHub Actions OIDC (`id-token: write`) + STS `AssumeRole`.
-2. **Zero-Trust Networking:** Isolated private subnets by default, strict Security Groups, and VPC Endpoints (PrivateLink) instead of NAT Gateways.
-3. **Encryption Everywhere:** Customer Managed Keys (KMS CMK) with automatic key rotation enabled for stateful resources.
-4. **Shift-Left Security Gates:** Every PR runs `terraform fmt -check`, `terraform validate`, `tflint`, and `trivy config --severity HIGH,CRITICAL` via [`.github/workflows/terraform-security.yml`](./.github/workflows/terraform-security.yml).
+2. **Zero-Trust 3-AZ Networking:** Isolated private subnets by default, strict Security Group Chaining, stateless NACLs, and free Gateway VPC Endpoints instead of NAT Gateways.
+3. **Encryption Everywhere:** Dedicated Customer Managed Keys (KMS CMK) with automatic key rotation enabled for stateful resources.
+4. **Shift-Left + Shift-Right Security:** Every PR runs `terraform fmt -check`, `terraform validate`, `tflint`, and `trivy config --severity HIGH,CRITICAL` via [`.github/workflows/terraform-security.yml`](./.github/workflows/terraform-security.yml), backed by EventBridge + Lambda runtime drift auto-remediation.

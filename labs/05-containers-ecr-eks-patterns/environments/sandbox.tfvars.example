@@ -1,0 +1,9 @@
+# Sandbox environment (LocalStack — 100% free)
+use_localstack           = true
+aws_region               = "eu-central-1"
+project_name             = "aws-lab"
+environment              = "sandbox"
+k8s_namespace            = "platform"
+k8s_service_account      = "payments-api"
+deploy_eks_control_plane = false
+kms_deletion_window_days = 7
