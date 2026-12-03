@@ -84,7 +84,7 @@ make destroy
 
 ---
 
-## Interview Talking Points (Principal / Senior Network & Platform Engineer)
+## Architectural Takeaways & Production Knowledge
 - **Why did my VPC Peering connection come up `active`, yet packets still time out?** The #1 real-world AWS networking mistake: creating the route in VPC A's route table (`10.40.0.0/16 -> pcx`) while forgetting the **return route** in VPC B's route table (`10.30.0.0/16 -> pcx`), OR forgetting that Security Group chaining (`sg-xxx`) only works across peered VPCs inside the **same region**.
 - **When do you switch from VPC Peering to AWS Transit Gateway?** VPC Peering is **non-transitive** and free per-hour, making it ideal for 2–4 VPCs. Beyond ~5 VPCs (or when sharing an On-Premises Direct Connect / IPSec VPN across many accounts), full-mesh peering requires $N(N-1)/2$ links — **Transit Gateway** turns that into $N$ spoke attachments with VRF-like route table segmentation.
 - **Why disable `default_route_table_association` on Transit Gateway?** By default, TGW puts every attached VPC into one flat route table (letting Dev talk to Prod!). Disabling default association/propagation lets you build isolated TGW route tables (just like **VRFs** on Cisco/Juniper routers on-prem).

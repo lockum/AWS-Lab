@@ -49,6 +49,9 @@ flowchart TB
 | 05 | [`05-containers-ecr-eks-patterns`](./labs/05-containers-ecr-eks-patterns/) | Hardened ECR (immutable + KMS), EKS Pod Identity vs. IRSA & CIS EKS Blueprint | Harbor + on-prem K8s, GCP Artifact Registry + GKE Workload Identity | **Ready** |
 | 06 | [`06-observability-cloudtrail`](./labs/06-observability-cloudtrail/) | Hardened Audit S3, CIS 4.1/4.3 CloudWatch Alarms, SOC Role & Multi-Region CloudTrail/SIEM | K8s Audit + Falco + Loki, GCP Cloud Audit Logs | **Ready** |
 | 07 | [`07-aws-networking-deep-dive`](./labs/07-aws-networking-deep-dive/) | End-to-End AWS Networking: Public/Private/Data Tiers, ALB/NLB, Route 53 Private DNS, Multi-VPC Peering/TGW & On-Prem VPN | VLANs/VRFs, BGP, HAProxy/F5, Bind DNS, IPSec/MPLS | **Ready** |
+| 08 | [`08-ec2-imdsv2-ssm-rds-patterns`](./labs/08-ec2-imdsv2-ssm-rds-patterns/) | Zero-SSH EC2 (`IMDSv2` + SSM Session Manager) & Multi-AZ RDS PostgreSQL (Passwordless IAM Auth) | Hardened Linux VMs + Patroni/Cloud SQL HA | **Ready** |
+| 09 | [`09-serverless-apigw-lambda-dynamodb`](./labs/09-serverless-apigw-lambda-dynamodb/) | Scale-to-Zero Serverless API: API Gateway + Python 3.12 Lambda + KMS DynamoDB (`PITR`) | Kong/Envoy + Serverless + Cassandra/Firestore | **Ready** |
+| 10 | [`10-orgs-scps-and-reusable-modules`](./labs/10-orgs-scps-and-reusable-modules/) | Multi-Account AWS Organizations, Service Control Policies (SCPs) & Reusable [`modules/hardened-s3`](./modules/hardened-s3/) | GCP Folders/Org Policies, Azure Mgmt Groups | **Ready** |
 
 ---
 
@@ -82,8 +85,9 @@ make test-drift # (Lab 04) Live attack & auto-remediation simulation!
 
 ## Reference Notebook Docs (`docs/`)
 
-- **[Notebook Index](./docs/README.md):** All guides organized by **Foundations** and **Project ("What Is What" Services & Terms)**.
-- **[Master Platform Schema & Roadmap](./docs/foundations/platform-roadmap.md):** Visual architecture of how all 6 layers connect.
+- **[Notebook Index](./docs/README.md):** All 10 project guides organized by **Foundations** and **Project ("What Is What" Services & Terms)**.
+- **[AWS Architecture & Troubleshooting Handbook](./docs/foundations/aws-troubleshooting-and-architecture-guide.md):** The **7-Layer `AccessDenied` Debugging Checklist** & network timeout troubleshooting guide.
+- **[Master Platform Schema & Roadmap](./docs/foundations/platform-roadmap.md):** Visual architecture of how all layers connect.
 - **[AWS Rosetta Stone](./docs/foundations/aws-rosetta-stone.md):** Side-by-side translation table from **On-Prem Kubernetes / GCP / Azure DevOps** to **AWS**.
 - **[Free-Tier & LocalStack Guardrails](./docs/foundations/free-tier-guardrails.md):** Cost traps to avoid (NAT Gateways, WAF, etc.) and LocalStack tips.
 

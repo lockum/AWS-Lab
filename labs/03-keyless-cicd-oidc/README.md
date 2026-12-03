@@ -70,7 +70,7 @@ make destroy
 
 ---
 
-## Interview Talking Points (Senior Platform / DevSecOps)
+## Architectural Takeaways & Production Knowledge
 - **What is the #1 GitHub OIDC misconfiguration?** Putting a wildcard like `repo:my-org/*` (or omitting the `sub` condition) in the IAM Trust Policy. If `sub` is missing, **any GitHub repository on earth** can assume your AWS role! Always pin `StringEquals` on both `aud = sts.amazonaws.com` and exact `sub` claims (`repo:<org>/<repo>:ref:refs/heads/main` or `environment:production`).
 - **Why split `plan` and `apply` into two IAM roles?** Pull Requests run untrusted code changes. By giving PRs a read-only `plan` role and restricting the write-capable `apply` role strictly to protected `main` / manual-approval `production` environments, a malicious PR can never modify cloud infrastructure.
 - **Why no DynamoDB table for Terraform state locking?** Starting in Terraform `1.10+`, the S3 backend supports native S3 conditional writes (`use_lockfile = true`), eliminating the extra DynamoDB table while keeping strong state locking.

@@ -5,7 +5,8 @@ Your structured AWS study guide and "what is what" reference, organized into **C
 ---
 
 ## Core Foundations & Platform Schema
-- **[Master Platform Schema & 6-Lab Roadmap](./foundations/platform-roadmap.md)** — End-to-end visual architecture diagram showing how all 6 labs connect into one enterprise AWS Landing Zone.
+- **[AWS Architecture & Troubleshooting Handbook](./foundations/aws-troubleshooting-and-architecture-guide.md)** — The **7-Layer `AccessDenied` Debugging Checklist**, L3/L4 timeout checklist, and production design rules.
+- **[Master Platform Schema & Roadmap](./foundations/platform-roadmap.md)** — End-to-end visual architecture diagram showing how all 10 labs connect into one enterprise AWS Platform.
 - **[AWS Rosetta Stone](./foundations/aws-rosetta-stone.md)** — Translates On-Prem Kubernetes, GCP, and Azure DevOps concepts directly into AWS equivalents.
 - **[Zero-Cost & Free-Tier Guardrails](./foundations/free-tier-guardrails.md)** — LocalStack vs. Real AWS rules, cost traps to avoid, and safe billing alerts.
 
@@ -36,3 +37,6 @@ flowchart LR
 | **Project 05** | [Containers, ECR & EKS Security Patterns](./projects/05-containers-ecr-eks-patterns.md) | [`labs/05-containers-ecr-eks-patterns`](../labs/05-containers-ecr-eks-patterns/) | Amazon ECR, Amazon EKS, EKS Pod Identity vs. IRSA, Hardened K8s PSS Manifests |
 | **Project 06** | [Audit Logging & Threat Detection](./projects/06-observability-cloudtrail.md) | [`labs/06-observability-cloudtrail`](../labs/06-observability-cloudtrail/) | CloudTrail, CloudWatch Logs & CIS Metric Alarms, GuardDuty, Security Hub |
 | **Project 07** | [Complete AWS Networking Deep-Dive](./projects/07-aws-networking-deep-dive.md) | [`labs/07-aws-networking-deep-dive`](../labs/07-aws-networking-deep-dive/) | Public/Private/Isolated Subnets, IGW/NAT, ALB vs. NLB, Route 53 Private DNS, VPC Peering vs. Transit Gateway, On-Prem VPN & Direct Connect |
+| **Project 08** | [Zero-SSH EC2 & Production RDS Databases](./projects/08-ec2-imdsv2-ssm-rds-patterns.md) | [`labs/08-ec2-imdsv2-ssm-rds-patterns`](../labs/08-ec2-imdsv2-ssm-rds-patterns/) | EC2 (`IMDSv2`), SSM Session Manager, Encrypted EBS, RDS Multi-AZ, IAM DB Auth |
+| **Project 09** | [Serverless API Gateway, Lambda & DynamoDB](./projects/09-serverless-apigw-lambda-dynamodb.md) | [`labs/09-serverless-apigw-lambda-dynamodb`](../labs/09-serverless-apigw-lambda-dynamodb/) | API Gateway (`REST` vs `HTTP`), Lambda, DynamoDB (`PAY_PER_REQUEST` + `PITR`) |
+| **Project 10** | [Multi-Account AWS Orgs, SCPs & Golden Modules](./projects/10-orgs-scps-and-reusable-modules.md) | [`labs/10-orgs-scps-and-reusable-modules`](../labs/10-orgs-scps-and-reusable-modules/) | AWS Organizations, OUs, Service Control Policies (`SCPs`), Reusable `modules/` |

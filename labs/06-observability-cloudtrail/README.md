@@ -69,7 +69,7 @@ make destroy
 
 ---
 
-## Interview Talking Points (Senior Platform / SecOps)
+## Architectural Takeaways & Production Knowledge
 - **Why must CloudTrail ALWAYS be `is_multi_region_trail = true`?** Attackers who compromise credentials intentionally spin up crypto-mining GPUs in obscure regions your company doesn't use (e.g., `ap-east-1` or `sa-east-1`). A single-region trail in `eu-central-1` would be completely blind to that attack!
 - **What does `enable_log_file_validation = true` actually do?** Every hour, CloudTrail writes a signed **SHA-256 digest file** chaining each log file to the previous one. Even if an attacker somehow modified or deleted a log file in S3, `aws cloudtrail validate-logs` cryptographically proves the exact time window that was tampered with.
 - **Why separate the SOC Auditor Role (`soc-auditor-readonly`)?** Compliance standards (SOC 2, ISO 27001, PCI-DSS) require that neither developers nor security analysts can delete or alter audit trails (`logs:DeleteLogGroup` and `s3:DeleteObject` omitted).

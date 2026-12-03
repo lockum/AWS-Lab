@@ -79,7 +79,7 @@ make destroy
 
 ---
 
-## Interview Talking Points (Senior Platform / Kubernetes on AWS)
+## Architectural Takeaways & Production Knowledge
 - **Why did AWS introduce EKS Pod Identity when IRSA already existed?**
   1. **No OIDC chicken-and-egg in Terraform:** With IRSA, each EKS cluster has a unique OIDC URL (`oidc.eks.../id/ABC`), meaning you must create the EKS cluster *before* you can write IAM Role Trust Policies — and AWS accounts have a hard limit of 100 IAM OIDC providers.
   2. **Multi-cluster role reuse:** With **EKS Pod Identity**, the IAM Role simply trusts `pods.eks.amazonaws.com`, and `aws_eks_pod_identity_association` binds `(cluster, namespace, serviceaccount) -> role` cleanly via the EKS API!

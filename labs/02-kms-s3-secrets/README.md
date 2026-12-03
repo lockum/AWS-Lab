@@ -91,7 +91,7 @@ make destroy
 
 ---
 
-## Interview Talking Points (Senior Platform / DevSecOps)
+## Architectural Takeaways & Production Knowledge
 - **Why two separate KMS CMKs?** Separation of duties & blast-radius isolation: compromising a storage-read role cannot decrypt database secrets, and `kms:ViaService` ensures the Storage CMK can *only* be called through the S3 service endpoint (not arbitrary `kms:Decrypt` CLI calls).
 - **Why enable S3 Bucket Keys (`bucket_key_enabled = true`)?** Without S3 Bucket Keys, every single S3 `PUT`/`GET` triggers a billable KMS API call ($0.03 per 10,000 requests). S3 Bucket Keys generate a short-lived bucket-level key from KMS, cutting KMS costs and latency by up to **99%**.
 - **Secrets Manager vs. SSM Parameter Store?** Use **SSM Parameter Store (`SecureString`, Standard tier)** for free encrypted app config and non-rotating tokens; use **Secrets Manager** when you need automated secret rotation (e.g., RDS/Aurora credentials), cross-account sharing, or multi-region replication.

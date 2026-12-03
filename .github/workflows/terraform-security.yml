@@ -5,12 +5,14 @@ on:
     branches: [main]
     paths:
       - "labs/**"
+      - "modules/**"
       - ".tflint.hcl"
       - ".github/workflows/terraform-security.yml"
   pull_request:
     branches: [main]
     paths:
       - "labs/**"
+      - "modules/**"
       - ".tflint.hcl"
       - ".github/workflows/terraform-security.yml"
   workflow_dispatch:
@@ -44,7 +46,9 @@ jobs:
           terraform_wrapper: false
 
       - name: Terraform Format Check
-        run: terraform fmt -check -recursive labs/
+        run: |
+          terraform fmt -check -recursive labs/
+          terraform fmt -check -recursive modules/
 
       - name: Terraform Init (No Backend) & Validate All Labs
         run: |

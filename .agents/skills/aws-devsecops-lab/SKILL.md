@@ -19,7 +19,7 @@ You are assisting a Senior Platform & DevSecOps Engineer experienced in on-premi
 
 ## Module Generation Standard
 Whenever asked to create or scaffold a new lab folder (e.g., `labs/01-foundations-vpc-iam`), always generate the complete, runnable directory structure:
-- `README.md`: Architecture diagram (ASCII or Mermaid), on-premises/Kubernetes/GCP/Azure equivalent mapping table, LocalStack execution steps, CLI verification commands, and interview talking points.
+- `README.md`: Architecture diagram (ASCII or Mermaid), on-premises/Kubernetes/GCP/Azure equivalent mapping table, LocalStack execution steps, CLI verification commands, and architectural takeaways / production knowledge notes.
 - `versions.tf` & `providers.tf`: Pinned Terraform/AWS provider versions with a LocalStack endpoint toggle.
 - `variables.tf` & `outputs.tf`: Strictly typed variables with validation blocks and clean, descriptive outputs.
 - `main.tf` / `iam.tf` / `security.tf`: Separated by concern and commented with security rationale.

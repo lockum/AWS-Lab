@@ -96,7 +96,7 @@ make destroy
 
 ---
 
-## Interview Talking Points (Senior Platform / DevSecOps)
+## Architectural Takeaways & Production Knowledge
 - **Why 3 AZs instead of 2?** Distributed consensus systems (Kubernetes/etcd, Kafka, CockroachDB, Multi-AZ databases) require an odd number of failure domains ($2f + 1 = 3$) to maintain quorum if an entire Availability Zone goes offline.
 - **Why Per-AZ Route Tables?** If you later attach per-AZ NAT Gateways or Transit Gateways, per-AZ route tables keep traffic inside its local AZ — avoiding both cross-AZ failure cascades and AWS cross-AZ data transfer fees ($0.01/GB each way).
 - **What is Security Group Chaining?** Instead of hardcoding IP CIDRs on your database Security Group, `private_data` SG allows port `5432` *only* from `referenced_security_group_id = private_app`. Even if app pods/EC2s autoscale to new IPs, access stays tightly locked to that tier.

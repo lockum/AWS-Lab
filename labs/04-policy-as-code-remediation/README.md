@@ -65,7 +65,7 @@ make destroy
 
 ---
 
-## Interview Talking Points (Senior Platform / DevSecOps)
+## Architectural Takeaways & Production Knowledge
 - **Shift-Left vs. Shift-Right Security:** Trivy + TFLint in GitHub Actions (**Shift-Left**, Labs 01–03) block bad Terraform before merge, *but they cannot stop someone clicking in the AWS Console at 2 AM*. EventBridge + Lambda (**Shift-Right**, Lab 04) closes that gap in seconds by reverting out-of-band console drift automatically.
 - **Why EventBridge + Lambda instead of AWS Config in small/cost-sensitive accounts?** AWS Config charges per configuration item change (~$0.003 each, which can snowball in ephemeral K8s/ASG environments), whereas EventBridge rules matching CloudTrail management events + Lambda (1M free requests/mo) cost virtually **$0** and react in sub-second real time.
 - **Why attach an SQS Dead-Letter Queue (DLQ) to a security Lambda?** If an asynchronous EventBridge-invoked Lambda fails (e.g., throttling or transient error), AWS retries twice and drops the event. A KMS-encrypted DLQ preserves the failed security event for 14 days so SecOps never loses visibility.
