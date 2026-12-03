@@ -47,7 +47,8 @@ flowchart TB
 | 03 | [`03-keyless-cicd-oidc`](./labs/03-keyless-cicd-oidc/) | GitHub Actions OIDC Federation, Plan/Apply Role Separation & Encrypted S3 Remote State | GCP Workload Identity Federation, Azure Federated Credentials | **Ready** |
 | 04 | [`04-policy-as-code-remediation`](./labs/04-policy-as-code-remediation/) | EventBridge + Python 3.12 Lambda auto-remediation, encrypted SNS alerts & SQS DLQ | Kyverno Mutate/Enforce Policies, Azure Policy | **Ready** |
 | 05 | [`05-containers-ecr-eks-patterns`](./labs/05-containers-ecr-eks-patterns/) | Hardened ECR (immutable + KMS), EKS Pod Identity vs. IRSA & CIS EKS Blueprint | Harbor + on-prem K8s, GCP Artifact Registry + GKE Workload Identity | **Ready** |
-| 06 | `06-observability-cloudtrail` | KMS-encrypted CloudTrail, CloudWatch Logs, GuardDuty/Security Hub patterns | K8s Audit + Falco + Loki, GCP Cloud Audit Logs | Planned |
+| 06 | [`06-observability-cloudtrail`](./labs/06-observability-cloudtrail/) | Hardened Audit S3, CIS 4.1/4.3 CloudWatch Alarms, SOC Role & Multi-Region CloudTrail/SIEM | K8s Audit + Falco + Loki, GCP Cloud Audit Logs | **Ready** |
+| 07 | [`07-aws-networking-deep-dive`](./labs/07-aws-networking-deep-dive/) | End-to-End AWS Networking: Public/Private/Data Tiers, ALB/NLB, Route 53 Private DNS, Multi-VPC Peering/TGW & On-Prem VPN | VLANs/VRFs, BGP, HAProxy/F5, Bind DNS, IPSec/MPLS | **Ready** |
 
 ---
 

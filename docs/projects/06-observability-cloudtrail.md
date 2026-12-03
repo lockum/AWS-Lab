@@ -1,6 +1,6 @@
 # Project 06 Notebook: Audit Logging & Threat Detection
 
-> **Lab Code:** `labs/06-observability-cloudtrail` *(Planned)*
+> **Lab Code:** [`labs/06-observability-cloudtrail`](../../labs/06-observability-cloudtrail/)
 
 This guide covers how AWS records *who did what* and detects threats across your account.
 

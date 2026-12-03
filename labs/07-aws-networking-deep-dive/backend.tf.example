@@ -1,0 +1,12 @@
+# -----------------------------------------------------------------------------
+# Production Remote State Pattern (Example Only — Do Not Enable for LocalStack)
+# -----------------------------------------------------------------------------
+# terraform {
+#   backend "s3" {
+#     bucket       = "my-org-terraform-state-prod"
+#     key          = "networking/07-aws-networking-deep-dive/terraform.tfstate"
+#     region       = "eu-central-1"
+#     encrypt      = true
+#     use_lockfile = true
+#   }
+# }

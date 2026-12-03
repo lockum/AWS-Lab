@@ -73,8 +73,9 @@ flowchart LR
   L1["01: VPC & IAM<br/>(Done)"] --> L2["02: KMS, S3 & Secrets<br/>(Done)"]
   L2 --> L3["03: Keyless OIDC CI/CD<br/>(Done)"]
   L3 --> L4["04: Auto-Remediation<br/>(Done)"]
-  L4 --> L5["05: ECR & EKS Patterns<br/>(Next)"]
-  L5 --> L6["06: CloudTrail & SIEM<br/>(Final)"]
+  L4 --> L5["05: ECR & EKS Patterns<br/>(Done)"]
+  L5 --> L6["06: CloudTrail & SIEM<br/>(Done)"]
+  L6 --> L7["07: Networking Deep-Dive<br/>(Done)"]
 ```
 
 | Stage | Lab | Real-World Question Answered | Status |
@@ -84,4 +85,5 @@ flowchart LR
 | **3. Keyless CI/CD** | [`03-keyless-cicd-oidc`](../../labs/03-keyless-cicd-oidc/) | *"How does GitHub Actions deploy Terraform into AWS with zero stored AWS keys while blocking untrusted PRs?"* | **Completed** |
 | **4. Self-Healing Guardrails** | [`04-policy-as-code-remediation`](../../labs/04-policy-as-code-remediation/) | *"What happens if someone clicks in the AWS Console at 2 AM and breaks a security rule? How does AWS auto-fix it?"* | **Completed** |
 | **5. Containers & K8s** | [`05-containers-ecr-eks-patterns`](../../labs/05-containers-ecr-eks-patterns/) | *"How do we harden container registries (ECR) and give Kubernetes pods AWS permissions without static keys?"* | **Completed** |
-| **6. Audit & Threat Detection** | `06-observability-cloudtrail` | *"How do we record an immutable audit trail of every AWS API call and detect attacks automatically?"* | **Up Next** |
+| **6. Audit & Threat Detection** | [`06-observability-cloudtrail`](../../labs/06-observability-cloudtrail/) | *"How do we record an immutable audit trail of every AWS API call and detect attacks automatically?"* | **Completed** |
+| **7. Enterprise Networking** | [`07-aws-networking-deep-dive`](../../labs/07-aws-networking-deep-dive/) | *"How do ALB/NLB, Route 53 Private DNS, Multi-VPC Peering/Transit Gateway, and On-Premises VPN/Direct Connect all fit together?"* | **Completed** |

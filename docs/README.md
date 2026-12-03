@@ -19,7 +19,8 @@ flowchart LR
   L2 --> L3["03: Keyless OIDC CI/CD<br/>(Ready)"]
   L3 --> L4["04: Auto-Remediation<br/>(Ready)"]
   L4 --> L5["05: ECR & EKS<br/>(Ready)"]
-  L5 --> L6["06: CloudTrail & SIEM<br/>(Planned)"]
+  L5 --> L6["06: CloudTrail & SIEM<br/>(Ready)"]
+  L6 --> L7["07: AWS Networking Deep-Dive<br/>(Ready)"]
 ```
 
 ---
@@ -33,4 +34,5 @@ flowchart LR
 | **Project 03** | [Keyless CI/CD with GitHub Actions OIDC](./projects/03-keyless-cicd-oidc.md) | [`labs/03-keyless-cicd-oidc`](../labs/03-keyless-cicd-oidc/) | IAM OIDC Identity Provider, STS `AssumeRoleWithWebIdentity`, Plan/Apply Role Separation, S3 Remote State |
 | **Project 04** | [Policy-as-Code & Auto-Remediation](./projects/04-policy-as-code-remediation.md) | [`labs/04-policy-as-code-remediation`](../labs/04-policy-as-code-remediation/) | EventBridge, AWS Lambda (Python 3.12 + X-Ray), SNS Alerts, SQS Dead-Letter Queue, AWS Config |
 | **Project 05** | [Containers, ECR & EKS Security Patterns](./projects/05-containers-ecr-eks-patterns.md) | [`labs/05-containers-ecr-eks-patterns`](../labs/05-containers-ecr-eks-patterns/) | Amazon ECR, Amazon EKS, EKS Pod Identity vs. IRSA, Hardened K8s PSS Manifests |
-| **Project 06** | [Audit Logging & Threat Detection](./projects/06-observability-cloudtrail.md) | `labs/06-observability-cloudtrail` *(Planned)* | CloudTrail, CloudWatch Logs, Amazon GuardDuty, AWS Security Hub |
+| **Project 06** | [Audit Logging & Threat Detection](./projects/06-observability-cloudtrail.md) | [`labs/06-observability-cloudtrail`](../labs/06-observability-cloudtrail/) | CloudTrail, CloudWatch Logs & CIS Metric Alarms, GuardDuty, Security Hub |
+| **Project 07** | [Complete AWS Networking Deep-Dive](./projects/07-aws-networking-deep-dive.md) | [`labs/07-aws-networking-deep-dive`](../labs/07-aws-networking-deep-dive/) | Public/Private/Isolated Subnets, IGW/NAT, ALB vs. NLB, Route 53 Private DNS, VPC Peering vs. Transit Gateway, On-Prem VPN & Direct Connect |

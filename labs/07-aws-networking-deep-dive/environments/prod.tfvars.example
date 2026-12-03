@@ -1,0 +1,10 @@
+# Production environment template (Real AWS — OIDC/SSO auth, no static keys)
+use_localstack           = false
+aws_region               = "eu-central-1"
+project_name             = "aws-lab"
+environment              = "prod"
+workload_vpc_cidr        = "10.30.0.0/16"
+shared_vpc_cidr          = "10.40.0.0/16"
+onprem_cidr              = "192.168.0.0/16"
+private_dns_zone         = "internal.aws-lab.local"
+kms_deletion_window_days = 30

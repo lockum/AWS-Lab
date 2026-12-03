@@ -1,6 +1,6 @@
 services:
   localstack:
-    image: localstack/localstack:4.2
+    image: localstack/localstack:latest
     container_name: aws-lab-localstack
     ports:
       - "127.0.0.1:4566:4566"            # LocalStack Gateway (bound to localhost only)
@@ -8,7 +8,8 @@ services:
     environment:
       - DEBUG=0
       - PERSISTENCE=0
-      - SERVICES=ec2,iam,sts,s3,kms,secretsmanager,ssm,lambda,events,logs,dynamodb,sqs,sns,ecr,cloudtrail
+      # Omit SERVICES filter so LocalStack 4.x lazy-loads ALL free Community services
+      # on demand (ec2, iam, sts, s3, kms, ssm, secretsmanager, cloudwatch, logs, route53, etc.)
       - DOCKER_HOST=unix:///var/run/docker.sock
     volumes:
       - "${LOCALSTACK_VOLUME_DIR:-./.localstack}:/var/lib/localstack"

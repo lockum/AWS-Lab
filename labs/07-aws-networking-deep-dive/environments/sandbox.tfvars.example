@@ -1,0 +1,10 @@
+# Sandbox environment (LocalStack — 100% free)
+use_localstack           = true
+aws_region               = "eu-central-1"
+project_name             = "aws-lab"
+environment              = "sandbox"
+workload_vpc_cidr        = "10.30.0.0/16"
+shared_vpc_cidr          = "10.40.0.0/16"
+onprem_cidr              = "192.168.0.0/16"
+private_dns_zone         = "internal.aws-lab.local"
+kms_deletion_window_days = 7

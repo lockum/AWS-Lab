@@ -1,0 +1,8 @@
+# Production environment template (Real AWS — OIDC/SSO auth, no static keys)
+use_localstack               = false
+aws_region                   = "eu-central-1"
+project_name                 = "aws-lab"
+environment                  = "prod"
+audit_log_retention_days     = 365
+enable_paid_threat_detection = false # Set true to enable GuardDuty + Security Hub (30-day free trial)
+kms_deletion_window_days     = 30
