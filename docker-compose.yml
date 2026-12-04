@@ -1,6 +1,8 @@
 services:
   localstack:
-    image: localstack/localstack:latest
+    # Keep pinned to 4.2 (open-source Community — runs 100% offline with zero login/token).
+    # Note: localstack:latest (2026+) exits with code 55 unless LOCALSTACK_AUTH_TOKEN is set!
+    image: localstack/localstack:4.2
     container_name: aws-lab-localstack
     ports:
       - "127.0.0.1:4566:4566"            # LocalStack Gateway (bound to localhost only)

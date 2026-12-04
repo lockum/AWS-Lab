@@ -24,6 +24,8 @@ aws --endpoint-url=http://localhost:4566 ec2 describe-vpcs
 
 > **Note on Dummy Credentials:** LocalStack ignores real AWS auth, so `providers.tf` sets dummy `test`/`test` keys *only* when `use_localstack = true`. Those dummy keys are never used against real AWS.
 >
+> **LocalStack 4.2 Pinning Rule:** Keep `docker-compose.yml` pinned to `localstack/localstack:4.2`. Starting in 2026 (`2026.x` / `latest`), LocalStack exits with code `55` unless you sign up for a `LOCALSTACK_AUTH_TOKEN`, whereas `4.2` runs 100% free with zero account or token!
+>
 > **LocalStack 4.x XML Gotcha:** Avoid raw `&`, `<`, or `>` characters inside IAM `description` fields — LocalStack's IAM XML serializer does not escape `&`, causing `iam.GetPolicy` to return HTTP `500` and putting Terraform into a 20-minute exponential retry loop. Use `and` instead of `&`.
 
 ### What Works Great in LocalStack Community (Free)
