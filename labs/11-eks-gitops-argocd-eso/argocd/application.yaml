@@ -1,0 +1,26 @@
+# =============================================================================
+# Argo CD Application Manifest (Syncs Directly from Your GitHub Repository!)
+# Once you git push Lab 11 to github.com/lockum/AWS-Lab, Argo CD pulls
+# `labs/11-eks-gitops-argocd-eso/gitops-app` and reconciles every 3 minutes
+# (or immediately when you click "Sync" in the Argo CD UI!).
+# =============================================================================
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: aws-lab-gitops-dashboard
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/lockum/AWS-Lab.git
+    targetRevision: main
+    path: labs/11-eks-gitops-argocd-eso/gitops-app
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: platform
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

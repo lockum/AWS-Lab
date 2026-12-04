@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gitops-app-config
+  namespace: platform
+data:
+  # Try editing APP_BANNER, git commit + git push, and click Sync in Argo CD UI!
+  APP_BANNER: "AWS GitOps Live — Synced from GitHub by Argo CD"
+  GITOPS_ENVIRONMENT: "sandbox-hybrid-eks"
+  ARCHITECTURE_FLOW: "GitHub -> Argo CD -> Kubernetes + External Secrets Operator -> LocalStack AWS"

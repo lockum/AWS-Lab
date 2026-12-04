@@ -1,0 +1,165 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gitops-visual-dashboard
+  namespace: platform
+  labels:
+    app.kubernetes.io/name: gitops-visual-dashboard
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: gitops-visual-dashboard
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: gitops-visual-dashboard
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        fsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: render-dashboard
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/sh
+            - -c
+            - |
+              cat <<EOF > /work-html/index.html
+              <!DOCTYPE html>
+              <html lang="en">
+              <head>
+                <meta charset="utf-8" />
+                <title>AWS-Lab GitOps Live Dashboard</title>
+                <style>
+                  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b1120; color: #e2e8f0; margin: 0; padding: 40px 24px; }
+                  .wrap { max-width: 880px; margin: 0 auto; }
+                  .badge { display: inline-block; background: #065f46; color: #6ee7b7; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0.4px; }
+                  h1 { font-size: 28px; margin: 16px 0 6px; color: #f8fafc; }
+                  .sub { color: #94a3b8; margin-bottom: 28px; font-size: 15px; }
+                  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+                  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+                  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: #38bdf8; margin: 0 0 14px; }
+                  .row { margin-bottom: 10px; font-size: 14px; }
+                  .label { color: #94a3b8; display: block; font-size: 12px; }
+                  .val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #f1f5f9; word-break: break-all; }
+                  .secret-card { border-color: #f59e0b; }
+                  .secret-card h2 { color: #fbbf24; }
+                </style>
+              </head>
+              <body>
+                <div class="wrap">
+                  <span class="badge">LIVE GITOPS + AWS SECRETS VERIFIED</span>
+                  <h1>${APP_BANNER}</h1>
+                  <p class="sub">${ARCHITECTURE_FLOW}</p>
+                  <div class="grid">
+                    <div class="card">
+                      <h2>1. Kubernetes Pod Runtime</h2>
+                      <div class="row"><span class="label">Pod Name</span><span class="val">${POD_NAME}</span></div>
+                      <div class="row"><span class="label">Namespace</span><span class="val">${POD_NAMESPACE}</span></div>
+                      <div class="row"><span class="label">Pod IP</span><span class="val">${POD_IP}</span></div>
+                      <div class="row"><span class="label">Security Context</span><span class="val">UID 101 (Non-Root, ReadOnlyFS)</span></div>
+                    </div>
+                    <div class="card">
+                      <h2>2. Argo CD GitOps ConfigMap</h2>
+                      <div class="row"><span class="label">Environment</span><span class="val">${GITOPS_ENVIRONMENT}</span></div>
+                      <div class="row"><span class="label">Git Source</span><span class="val">github.com/lockum/AWS-Lab</span></div>
+                      <div class="row"><span class="label">Sync Engine</span><span class="val">Argo CD Automated GitOps</span></div>
+                    </div>
+                    <div class="card secret-card">
+                      <h2>3. AWS Secrets Manager (via ESO)</h2>
+                      <div class="row"><span class="label">Target DB Engine</span><span class="val">${DB_ENGINE}</span></div>
+                      <div class="row"><span class="label">Target DB Endpoint</span><span class="val">${DB_ENDPOINT}</span></div>
+                      <div class="row"><span class="label">KMS CMK Alias</span><span class="val">${KMS_KEY_ALIAS}</span></div>
+                      <div class="row"><span class="label">Delivery Chain</span><span class="val">${SECRET_ORIGIN}</span></div>
+                    </div>
+                  </div>
+                </div>
+              </body>
+              </html>
+              EOF
+          envFrom:
+            - configMapRef:
+                name: gitops-app-config
+            - secretRef:
+                name: aws-runtime-secret
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 101
+            runAsGroup: 101
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          volumeMounts:
+            - name: html-content
+              mountPath: /work-html
+      containers:
+        - name: nginx-dashboard
+          image: nginxinc/nginx-unprivileged:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 101
+            runAsGroup: 101
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          volumeMounts:
+            - name: html-content
+              mountPath: /usr/share/nginx/html
+              readOnly: true
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
+            - name: nginx-run
+              mountPath: /var/run
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: html-content
+          emptyDir: {}
+        - name: nginx-cache
+          emptyDir: {}
+        - name: nginx-run
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}

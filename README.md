@@ -52,6 +52,7 @@ flowchart TB
 | 08 | [`08-ec2-imdsv2-ssm-rds-patterns`](./labs/08-ec2-imdsv2-ssm-rds-patterns/) | Zero-SSH EC2 (`IMDSv2` + SSM Session Manager) & Multi-AZ RDS PostgreSQL (Passwordless IAM Auth) | Hardened Linux VMs + Patroni/Cloud SQL HA | **Ready** |
 | 09 | [`09-serverless-apigw-lambda-dynamodb`](./labs/09-serverless-apigw-lambda-dynamodb/) | Scale-to-Zero Serverless API: API Gateway + Python 3.12 Lambda + KMS DynamoDB (`PITR`) | Kong/Envoy + Serverless + Cassandra/Firestore | **Ready** |
 | 10 | [`10-orgs-scps-and-reusable-modules`](./labs/10-orgs-scps-and-reusable-modules/) | Multi-Account AWS Organizations, Service Control Policies (SCPs) & Reusable [`modules/hardened-s3`](./modules/hardened-s3/) | GCP Folders/Org Policies, Azure Mgmt Groups | **Ready** |
+| 11 | [`11-eks-gitops-argocd-eso`](./labs/11-eks-gitops-argocd-eso/) | **Visual GitOps Lab:** `GitHub -> Argo CD UI -> K8s + External Secrets Operator -> LocalStack AWS` | `GitLab -> Argo CD -> On-Prem K8s + Vault` | **Ready** |
 
 ---
 

@@ -90,3 +90,4 @@ flowchart LR
 | **8. Compute & HA Databases** | [`08-ec2-imdsv2-ssm-rds-patterns`](../../labs/08-ec2-imdsv2-ssm-rds-patterns/) | *"How do we manage EC2 without SSH/Bastions (`IMDSv2` + SSM) and run Multi-AZ RDS without static passwords?"* | **Completed** |
 | **9. Serverless Stack** | [`09-serverless-apigw-lambda-dynamodb`](../../labs/09-serverless-apigw-lambda-dynamodb/) | *"How do we build scale-to-zero APIs with API Gateway, Lambda, and KMS DynamoDB (`PITR`)?"* | **Completed** |
 | **10. Org Governance & DRY IaC** | [`10-orgs-scps-and-reusable-modules`](../../labs/10-orgs-scps-and-reusable-modules/) | *"How do we govern 50+ AWS accounts with SCPs and enforce defaults via reusable Terraform `modules/`?"* | **Completed** |
+| **11. Visual K8s GitOps** | [`11-eks-gitops-argocd-eso`](../../labs/11-eks-gitops-argocd-eso/) | *"How does `GitHub -> Argo CD -> Kubernetes` pull secrets from AWS Secrets Manager and wire up ALB/Route 53?"* | **Completed** |
