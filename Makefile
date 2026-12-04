@@ -1,10 +1,14 @@
 SHELL := /bin/bash
-.PHONY: up down health logs scan-all fmt-all help
+.PHONY: up down health logs docs scan-all fmt-all help
 
 LOCALSTACK_ENDPOINT ?= http://localhost:4566
+DOCS_PORT           ?= 3000
 
 help: ## Show available root commands
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-18s\033[0m %s\n", $$1, $$2}'
+
+docs: ## Serve the AWS-Lab Documentation & Code Web UI at http://localhost:3000
+	DOCS_PORT=$(DOCS_PORT) python3 scripts/docs_server.py --open
 
 up: ## Start LocalStack in Docker (zero-cost local AWS)
 	docker compose up -d

@@ -84,9 +84,15 @@ make test-drift # (Lab 04) Live attack & auto-remediation simulation!
 
 ---
 
-## Reference Notebook Docs (`docs/`)
+## Reference Notebook Docs (`docs/`) — Browse as a Local Website!
 
-- **[Notebook Index](./docs/README.md):** All 10 project guides organized by **Foundations** and **Project ("What Is What" Services & Terms)**.
+Launch the built-in **AWS-Lab Documentation & Code Web UI** on `http://localhost:3000` (renders Mermaid diagrams, syntax-highlighted `.tf`/`.yaml` lab files, dark/light theme, and instant `/` search — zero install required):
+
+```bash
+make docs
+```
+
+- **[Notebook Index](./docs/README.md):** All 11 project guides organized by **Foundations** and **Project ("What Is What" Services & Terms)**.
 - **[AWS Architecture & Troubleshooting Handbook](./docs/foundations/aws-troubleshooting-and-architecture-guide.md):** The **7-Layer `AccessDenied` Debugging Checklist** & network timeout troubleshooting guide.
 - **[Master Platform Schema & Roadmap](./docs/foundations/platform-roadmap.md):** Visual architecture of how all layers connect.
 - **[AWS Rosetta Stone](./docs/foundations/aws-rosetta-stone.md):** Side-by-side translation table from **On-Prem Kubernetes / GCP / Azure DevOps** to **AWS**.
