@@ -43,10 +43,12 @@ cluster-up: ## 2. Boot kind K8s cluster, install Argo CD + ESO, and bridge to Lo
 	@helm repo update >/dev/null
 	@helm upgrade --install external-secrets external-secrets/external-secrets \
 		-n external-secrets --create-namespace \
-		--set 'extraEnv[0].name=AWS_SECRETSMANAGER_ENDPOINT' \
+		--set 'extraEnv[0].name=AWS_ENDPOINT_URL' \
 		--set 'extraEnv[0].value=http://localstack-bridge.platform.svc.cluster.local:4566' \
-		--set 'extraEnv[1].name=AWS_STS_ENDPOINT' \
+		--set 'extraEnv[1].name=AWS_SECRETSMANAGER_ENDPOINT' \
 		--set 'extraEnv[1].value=http://localstack-bridge.platform.svc.cluster.local:4566' \
+		--set 'extraEnv[2].name=AWS_STS_ENDPOINT' \
+		--set 'extraEnv[2].value=http://localstack-bridge.platform.svc.cluster.local:4566' \
 		--wait
 	@echo "==> Installing Argo CD..."
 	@kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -

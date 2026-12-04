@@ -1,6 +1,6 @@
 # Lab 11: Visual Kubernetes GitOps Lab (`GitHub -> Argo CD -> K8s + AWS Secrets Manager`)
 
-> **Read First:** **[Project 11 Study Guide ("What Is What")](../../docs/projects/11-eks-gitops-argocd-eso.md)** — explains how your on-prem `GitLab -> Argo CD -> Kubernetes` pipeline maps to **Amazon EKS + External Secrets Operator + AWS Load Balancer Controller + ExternalDNS + Karpenter**.
+> **Complete Architecture, Networking & DevSecOps Deep-Dive:** Read **[Project 11 Notebook](../../docs/projects/11-eks-gitops-argocd-eso.md)** for the full visual schema covering every deployed component, North-South/East-West packet flows, Local Docker Bridge vs. Real AWS PrivateLink networking, and the 6-stage DevSecOps lifecycle.
 
 This is a **100% visible, interactive browser lab** running locally for **$0** (`kind` Kubernetes + real **Argo CD** + real **External Secrets Operator** + **LocalStack AWS Secrets Manager**):
 
